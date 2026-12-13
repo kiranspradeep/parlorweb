@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum WorkCategory {
+  BRIDAL
+  ENGAGEMENT
+  RECEPTION
+  PARTY
+  HAIRSTYLING
+  SAREE_DRAPING
+  HAIR_TREATMENT
+  SKIN_TREATMENT
+  JEWELLERY_RENTAL
+  OTHER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Testimonial {
+  id                 String        @id @default(cuid())
+  customerName       String
+  contentEn          String        @db.Text
+  contentMl          String?       @db.Text
+  rating             Int?          @default(5)
+  imageUrl           String?
+  cloudinaryPublicId String?
+  status             ContentStatus @default(DRAFT)
+  displayOrder       Int           @default(0)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([status, displayOrder, createdAt])
+}
+
+model MakeupWork {
+  id                 String        @id @default(cuid())
+  titleEn            String
+  titleMl            String?
+  descriptionEn      String?       @db.Text
+  descriptionMl      String?       @db.Text
+  category           WorkCategory  @default(BRIDAL)
+  coverImageUrl      String
+  cloudinaryPublicId String
+  featured           Boolean       @default(false)
+  status             ContentStatus @default(DRAFT)
+  displayOrder       Int           @default(0)
+  images             WorkImage[]
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([status, category, featured, displayOrder])
+}
+
+model WorkImage {
+  id                 String     @id @default(cuid())
+  workId             String
+  work               MakeupWork @relation(fields: [workId], references: [id], onDelete: Cascade)
+  imageUrl           String
+  cloudinaryPublicId String
+  captionEn          String?
+  captionMl          String?
+  displayOrder       Int        @default(0)
+  createdAt          DateTime   @default(now())
+
+  @@index([workId, displayOrder])
+}
+
+model GalleryItem {
+  id                 String           @id @default(cuid())
+  titleEn            String?
+  titleMl            String?
+  descriptionEn      String?          @db.Text
+  descriptionMl      String?          @db.Text
+  imageUrl           String
+  cloudinaryPublicId String
+  category           WorkCategory     @default(BRIDAL)
+  status             ContentStatus    @default(DRAFT)
+  displayOrder       Int              @default(0)
+  images             GallerySubImage[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([status, category, displayOrder, createdAt])
+}
+
+model GallerySubImage {
+  id                 String      @id @default(cuid())
+  galleryItemId      String
+  galleryItem        GalleryItem @relation(fields: [galleryItemId], references: [id], onDelete: Cascade)
+  imageUrl           String
+  cloudinaryPublicId String
+  displayOrder       Int         @default(0)
+  createdAt          DateTime    @default(now())
+
+  @@index([galleryItemId, displayOrder])
+}
