@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "bridal": "Bridal Makeup",
+    "rental": "Rental Ornaments",
+    "works": "Our Works",
+    "gallery": "Gallery",
+    "testimonials": "Testimonials",
+    "contact": "Contact",
+    "bookNow": "Book on WhatsApp",
+    "admin": "Admin"
+  },
+  "common": {
+    "viewMore": "View Details",
+    "whatsappEnquire": "Enquire on WhatsApp",
+    "callUs": "Call Us",
+    "location": "Koyilandy, Kozhikode, Kerala",
+    "hours": "Mon - Sat: 9:30 AM – 6:00 PM",
+    "sundayNote": "Sunday open all day for bridal bookings"
+  }
+}
